@@ -22,7 +22,7 @@ public class SlowTime : MonoBehaviour
             isPowerUpActive = true;
             doOnce = true;
             powerUpAmmount--;
-            StartCoroutine(StartTimer(powerUpAmmount));
+            StartCoroutine(StartTimer(powerUpTime));
         }
     }
 

@@ -4,11 +4,13 @@ public class TargetDestroy : MonoBehaviour
 {
     TargetScore score;
     Spawner spawn;
+    PowerUpDropper dropper;
 
     void Start()
     {
         score = GetComponent<TargetScore>();
         spawn = GetComponentInParent<Spawner>();
+        dropper = GetComponentInParent<PowerUpDropper>();
     }
 
     public void GetScore()
@@ -21,6 +23,7 @@ public class TargetDestroy : MonoBehaviour
     {
         spawn.manager.hitScore += 1f;
         spawn.manager.UpdateHits();
+        dropper.DropChance();
         Destroy(this.gameObject);
     }
 }
