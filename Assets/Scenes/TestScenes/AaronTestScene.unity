@@ -597,6 +597,7 @@ GameObject:
   m_Component:
   - component: {fileID: 197608209}
   - component: {fileID: 197608208}
+  - component: {fileID: 197608210}
   m_Layer: 8
   m_Name: TargetParent
   m_TagString: Target Object
@@ -637,6 +638,33 @@ Transform:
   - {fileID: 788820161}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &197608210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197608207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c3da8808a695d942ba476fb0d595986, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUpDropper
+  minDropChanceValue: 1
+  maxDropChanceValue: 1
+  probabilityDropChanceValue: 1
+  minSpawnChanceValue: 1
+  maxSpawnChanceValue: 100
+  blockBusterChanceValue: 20
+  piercingChanceValue: 40
+  goldenPointChanceValue: 60
+  unlimitedBulletsChanceValue: 80
+  GoldenPointsPrefab: {fileID: 3302764096342036407, guid: 6295549ac51f1484a94ac6a858c5a875, type: 3}
+  PiercingPrefab: {fileID: 5076512102313781212, guid: 9a24c21e716102548b3a2c847a02584d, type: 3}
+  SlowTimePrefab: {fileID: 5840154161004960438, guid: e8d0f2773f5ee704f98d0b6cedaf0927, type: 3}
+  UnlimitedBulletsPrefab: {fileID: 5216552368148265523, guid: ad314ea370b2bed439b2fd47d0a73641, type: 3}
+  BlockerBusterPrefab: {fileID: 8941851988965954397, guid: 7cdbe03b10cb43d449d199eac39ffcdf, type: 3}
+  spawnPoint: {fileID: 197608209}
 --- !u!1 &212473179
 GameObject:
   m_ObjectHideFlags: 0
@@ -1787,7 +1815,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788820156}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d8ccc272a6672854cbe71fd95f650eed, type: 3}
   m_Name: 
@@ -1800,7 +1828,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788820156}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f22a3f6924115249a9417517549fc20, type: 3}
   m_Name: 
@@ -2937,25 +2965,28 @@ MonoBehaviour:
   targetString: Target Object
   nonTargetString: Border
   blockerString: Blocker Object
+  blockerBusterString: BlockBusterPowerUp
+  piercingString: PiercingPowerUp
+  goldenPointsString: GoldenPointsPowerUp
+  unlimitedBulletsString: UnlimitedBulletsPowerUp
+  slowTimeString: SlowTimePowerUp
   maxAmmoText: {fileID: 1707994938}
   currentAmmoText: {fileID: 179617318}
   maxAmmo: 6
   currentAmmo: 0
   reloadDelay: 0
   normalReloadDelay: 5
-  slowSpeed: 10
+  slowReloadDelay: 0
   isReloading: 0
   uimanager: {fileID: 922040508}
   unlimitedBulletsButton: {fileID: 824422433}
   blockerBusterButton: {fileID: 1287202117}
   piercingButton: {fileID: 78785237}
   slowTimeButton: {fileID: 924374052}
+  goldenPointsButton: {fileID: 1932126756}
   IgnoreMask:
     serializedVersion: 2
     m_Bits: 192
-  HitMask:
-    serializedVersion: 2
-    m_Bits: 448
 --- !u!4 &1090449497
 Transform:
   m_ObjectHideFlags: 0
@@ -2965,7 +2996,7 @@ Transform:
   m_GameObject: {fileID: 1090449494}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 6, z: -8}
+  m_LocalPosition: {x: 0, y: 6, z: -16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2980,7 +3011,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1090449494}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 854fcc3cdc8766f4aa10bbeb395dca53, type: 3}
   m_Name: 
@@ -2995,7 +3026,6 @@ MonoBehaviour:
   normalRotationSpeed: 5
   slowSpeed: 2.5
   slowRotationSpeed: 1
-  delay: 0
   slowTimeButton: {fileID: 924374052}
   gameManager: {fileID: 480294885}
 --- !u!1 &1223254025

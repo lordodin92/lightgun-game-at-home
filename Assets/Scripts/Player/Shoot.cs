@@ -12,6 +12,11 @@ public class Shoot : MonoBehaviour
     public string targetString;
     public string nonTargetString;
     public string blockerString;
+    public string blockerBusterString;
+    public string piercingString;
+    public string goldenPointsString;
+    public string unlimitedBulletsString;
+    public string slowTimeString;
 
     public TMP_Text maxAmmoText;
     public TMP_Text currentAmmoText;
@@ -27,11 +32,13 @@ public class Shoot : MonoBehaviour
     public GameObject blockerBusterButton;
     public GameObject piercingButton;
     public GameObject slowTimeButton;
+    public GameObject goldenPointsButton;
     UIManager manager;
     UnlimitedBullets unlimitedBullets;
     BlockerBuster blockerBuster;
     Piercing piercing;
     SlowTime slowTime;
+    GoldenPoints goldenPoints;
 
     public LayerMask IgnoreMask;
 
@@ -48,6 +55,8 @@ public class Shoot : MonoBehaviour
         piercing = piercingButton.GetComponent<Piercing>();
 
         slowTime = slowTimeButton.GetComponent<SlowTime>();
+
+        goldenPoints = goldenPointsButton.GetComponent<GoldenPoints>();
 
         reloadDelay = normalReloadDelay;
 
@@ -87,11 +96,6 @@ public class Shoot : MonoBehaviour
                             manager.BulletDecrease(currentAmmo);
                         }
                     }
-                    else if (hit.collider.CompareTag(blockerString))
-                    {
-                        currentAmmo--;
-                        manager.BulletDecrease(currentAmmo);
-                    }
                 }
                 else
                 {
@@ -101,50 +105,91 @@ public class Shoot : MonoBehaviour
                         manager.BulletDecrease(currentAmmo);
                     }
                 }
-            }
-            else if (currentAmmo <= 0)
-            {
-                Reload();
-            }
 
-            if (piercing.isPowerUpActive && Physics.Raycast(ray, out hit, Mathf.Infinity, ~IgnoreMask))
-            {
-                GameObject target = hit.collider.gameObject;
-
-                TargetDestroy destory = target.GetComponent<TargetDestroy>();
-
-                if (hit.collider.CompareTag(targetString))
+                if (piercing.isPowerUpActive && Physics.Raycast(ray, out hit, Mathf.Infinity, ~IgnoreMask))
                 {
-                    if (destory != null)
+                    GameObject target = hit.collider.gameObject;
+
+                    TargetDestroy destory = target.GetComponent<TargetDestroy>();
+
+                    if (hit.collider.CompareTag(targetString))
+                    {
+                        if (destory != null)
+                        {
+                            destory.GetScore();
+                        }
+                    }
+
+                }
+                else if (Physics.Raycast(ray, out hit))
+                {
+                    GameObject target = hit.collider.gameObject;
+
+                    TargetDestroy destory = target.GetComponent<TargetDestroy>();
+                    TargetScore score = target.GetComponent<TargetScore>();
+
+                    if (hit.collider.CompareTag(blockerString) && score != null)
+                    {
+                        if (blockerBuster.isPowerUpActive)
+                        {
+                            score.BlockerScore();
+                            destory.destoryTarget();
+                        }
+                        else
+                        {
+                            score.DecreaseScore();
+                        }
+                    }
+                    else if (destory != null)
                     {
                         destory.GetScore();
                     }
                 }
 
+                if (Physics.Raycast(ray, out hit))
+                {
+                    GameObject powerUp = hit.collider.gameObject;
+
+                    if (hit.collider.CompareTag(blockerBusterString))
+                    {
+                        blockerBuster.powerUpAmmount++;
+                        currentAmmo--;
+                        manager.BulletDecrease(currentAmmo);
+                        Destroy(powerUp);
+                    }
+                    else if (hit.collider.CompareTag(piercingString))
+                    {
+                        piercing.powerUpAmmount++;
+                        currentAmmo--;
+                        manager.BulletDecrease(currentAmmo);
+                        Destroy(powerUp);
+                    }
+                    else if (hit.collider.CompareTag(goldenPointsString))
+                    {
+                        goldenPoints.powerUpAmmount++;
+                        currentAmmo--;
+                        manager.BulletDecrease(currentAmmo);
+                        Destroy(powerUp);
+                    }
+                    else if (hit.collider.CompareTag(unlimitedBulletsString))
+                    {
+                        unlimitedBullets.powerUpAmmount++;
+                        currentAmmo--;
+                        manager.BulletDecrease(currentAmmo);
+                        Destroy(powerUp);
+                    }
+                    else if (hit.collider.CompareTag(slowTimeString))
+                    {
+                        slowTime.powerUpAmmount++;
+                        currentAmmo--;
+                        manager.BulletDecrease(currentAmmo);
+                        Destroy(powerUp);
+                    }
+                }
             }
-            else if (Physics.Raycast(ray, out hit))
+            else if (currentAmmo <= 0)
             {
-                GameObject target = hit.collider.gameObject;
-
-                TargetDestroy destory = target.GetComponent<TargetDestroy>();
-                TargetScore score = target.GetComponent<TargetScore>();
-
-                if (hit.collider.CompareTag(blockerString) && score != null)
-                {
-                    if (blockerBuster.isPowerUpActive)
-                    {
-                        score.BlockerScore();
-                        destory.destoryTarget();
-                    }
-                    else
-                    {
-                        score.DecreaseScore();
-                    }
-                }
-                else if (destory != null)
-                {
-                    destory.GetScore();
-                }
+                Reload();
             }
         }
     }
